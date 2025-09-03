@@ -102,6 +102,35 @@ document.addEventListener('DOMContentLoaded', function() {
   // Initialize loading animation
   setTimeout(loadingAnimation, 500);
 
+  // Track "Join the Beta" clicks (Twitter + GTM)
+  const joinBetaLinks = document.querySelectorAll('[data-join-beta="true"]');
+  if (joinBetaLinks && joinBetaLinks.length > 0) {
+    joinBetaLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        // Push to dataLayer for GTM-based tracking
+        if (window.dataLayer && Array.isArray(window.dataLayer)) {
+          window.dataLayer.push({ event: 'join_beta_clicked' });
+        }
+
+        // Fire Twitter conversion event if pixel is available
+        if (typeof window.twq === 'function') {
+          window.twq('event', 'tw-conversion-button-click', {
+            status: 'join_beta_clicked'
+          });
+        } else {
+          // Retry shortly in case pixel loads slightly later
+          setTimeout(() => {
+            if (typeof window.twq === 'function') {
+              window.twq('event', 'tw-conversion-button-click', {
+                status: 'join_beta_clicked_delayed'
+              });
+            }
+          }, 500);
+        }
+      });
+    });
+  }
+
   // Add scroll progress indicator
   const progressBar = document.createElement('div');
   progressBar.style.cssText = `
