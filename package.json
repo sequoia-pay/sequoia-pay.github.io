@@ -30,11 +30,14 @@
     "url": "https://github.com/your-org/sequoia-pay-landing.git"
   },
   "devDependencies": {
-    "live-server": "^1.2.2",
+    "live-server": "^1.2.0",
     "serve": "^14.2.1"
+  },
+  "overrides": {
+    "chokidar": "^3.5.3"
   },
   "engines": {
     "node": ">=16.0.0",
     "npm": ">=8.0.0"
   }
-} 
+}
